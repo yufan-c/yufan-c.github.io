@@ -1,0 +1,369 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yufan Chen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&text=%E7%B5%82%E9%9B%BB%E3%81%AE%E4%BD%9C%E6%B3%95&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400&text=%E9%99%B3%E7%BE%BD%E5%B8%86&display=swap">
+<style>
+/* Layout: single reading column, CV-like sections, monochrome to match the printed CV */
+:root{
+  --bg:#ffffff; --fg:#111111; --muted:#5b5b5b; --rule:#d9d9d9; --link:#111111; --chip:#f2f2f2;
+  --serif:"Literata", Georgia, "Times New Roman", serif;
+  --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:720px;margin:0 auto;padding-block:56px 72px}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+header{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:end;padding-bottom:28px;border-bottom:1px solid var(--fg)}
+.ph{margin:0;display:flex;flex-direction:column;gap:6px}
+.ph img{width:150px;height:auto;display:block}
+.ph figcaption{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--muted)}
+.who{display:flex;flex-direction:column;gap:6px;min-width:0}
+h1 em{font-weight:400;font-style:italic;color:var(--muted)}
+.zh{display:block;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-style:normal;font-size:1.05rem;font-weight:400;letter-spacing:.35em;color:var(--muted);margin-top:8px}
+h1{font-size:2.4rem;font-weight:600;font-style:italic;line-height:1.15;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:0}
+.contact{font-family:var(--mono);font-size:.82rem;display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px}
+.contact span{user-select:all}
+section{padding-top:34px;display:flex;flex-direction:column;gap:14px}
+h2{font-family:var(--mono);font-size:.78rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;margin:0;color:var(--muted)}
+p{margin:0;max-width:65ch}
+ol,ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px}
+.pub{display:flex;flex-direction:column;gap:3px}
+.pub .t{font-weight:600}
+.pub .a{color:var(--muted)}
+.me{color:var(--fg);font-weight:600}
+.venue{font-family:var(--mono);font-size:.8rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{background:var(--chip);border:1px solid var(--rule);padding:1px 7px;border-radius:3px}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:baseline}
+.row .when{font-family:var(--mono);font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .role{grid-column:1/-1;color:var(--muted);font-style:italic}
+.row .desc{grid-column:1/-1}
+.row b{font-weight:600}
+.abs summary{font-family:var(--mono);font-size:.8rem;cursor:pointer;color:var(--muted);width:max-content}
+.abs summary:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.abs p{margin-top:8px;font-size:.92rem;color:var(--muted);line-height:1.55}
+.qt{margin:10px 0 0;display:flex;flex-direction:column;gap:8px}
+.qt canvas{width:100%;max-width:420px;aspect-ratio:1/1;display:block;border:1px solid var(--rule);cursor:pointer;touch-action:manipulation}
+.qt figcaption{font-family:var(--mono);font-size:.74rem;color:var(--muted);max-width:60ch}
+.tracks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tracks li{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}
+.tracks .tt{font-weight:600}
+.tracks .nt{color:var(--muted)}
+.tracks .nt::before{content:"— "}
+.intro{font-size:1.15rem;line-height:1.6;padding-top:28px;max-width:60ch}
+.deck{display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-top:18px}
+.plinth{position:relative;width:240px;height:200px;background:#e9e7e3;border:1px solid #cfccc6;border-radius:6px;box-shadow:inset 0 1px 0 #fff,0 6px 18px rgba(0,0,0,.08)}
+.platter{position:absolute;left:14px;top:14px;width:172px;height:172px;border-radius:50%;background:#bdbab4;box-shadow:inset 0 0 0 3px #d6d3cd}
+.record{position:absolute;inset:4px;border-radius:50%;
+  background:repeating-radial-gradient(circle at 50% 50%,#141414 0 1px,#1d1d1d 1px 2.5px),#111;
+  box-shadow:0 2px 6px rgba(0,0,0,.35);display:grid;place-items:center}
+.record::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,rgba(255,255,255,0) 0 12%,rgba(255,255,255,.09) 18%,rgba(255,255,255,0) 26% 62%,rgba(255,255,255,.07) 68%,rgba(255,255,255,0) 76%)}
+.label{width:64px;height:64px;border-radius:50%;background:#f3efe6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:1}
+.label span{font-family:var(--serif);font-style:italic;font-size:.72rem;color:#111;line-height:1}
+.label small{font-family:var(--mono);font-size:.42rem;color:#555;letter-spacing:.05em}
+.spindle{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#888;z-index:2}
+.spinning{animation:spin 1.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.arm{position:absolute;right:18px;top:16px;width:20px;height:150px;transform-origin:10px 10px;transform:rotate(-4deg);transition:transform .9s cubic-bezier(.4,.1,.2,1)}
+.arm.on{transform:rotate(22deg)}
+.pivot{position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:#d0cdc7;border:1px solid #a9a59e}
+.rod{position:absolute;left:8px;top:10px;width:4px;height:120px;background:linear-gradient(90deg,#9c9890,#d8d5cf);border-radius:2px}
+.head{position:absolute;left:3px;top:126px;width:14px;height:22px;background:#2a2a2a;border-radius:2px}
+.deckinfo{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 200px;max-width:320px}
+.dtitle{font-style:italic;font-weight:600;font-size:1.15rem}
+.dsub{color:var(--muted);font-size:.92rem}
+.dctl{display:flex;align-items:center;gap:14px;margin-top:6px}
+.dctl button{font-family:var(--mono);font-size:.8rem;background:var(--fg);color:var(--bg);border:0;padding:6px 14px;border-radius:999px;cursor:pointer}
+.dctl button:focus-visible,.dbar:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.dtime{font-family:var(--mono);font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.dbar{height:4px;background:var(--rule);border-radius:2px;cursor:pointer;position:relative}
+.dfill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--fg);border-radius:2px}
+@media (prefers-reduced-motion: reduce){.spinning{animation:none}.arm{transition:none}}
+.sides{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.side{font-family:var(--mono);font-size:.74rem;background:transparent;color:var(--muted);border:1px solid var(--rule);padding:3px 10px;border-radius:999px;cursor:pointer}
+.side.on{color:var(--fg);border-color:var(--fg)}
+.side:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+[lang="ja"]{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-style:normal}
+.label span{white-space:nowrap;text-align:center}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+@media (max-width:520px){header{grid-template-columns:1fr;align-items:start}.ph img{width:132px}body{font-size:16px}h1{font-size:1.9rem}.row{grid-template-columns:1fr}.row .when{white-space:normal}}
+</style>
+</head><body>
+
+<main>
+<header>
+  <figure class="ph">
+    <img src="photo.jpg" alt="Portrait of Yufan Chen" width="480" height="600">
+  </figure>
+  <div class="who">
+    <h1>Yufan <em>(Kevin)</em> Chen <span class="zh" lang="zh-Hant">陳羽帆</span></h1>
+    <p class="sub">B.S. in Computer Science, University of Southern California</p>
+    <div class="contact">
+      <span>kchen503 [at] usc [dot] edu</span>
+      <a href="https://github.com/Mio-Hasumi" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/yufan-chen-6306a0289/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="cv.pdf" target="_blank" rel="noopener">CV</a>
+    </div>
+  </div>
+</header>
+
+<p class="intro">I'm a senior at USC. I grew up in Shanghai and think of Taipei as home (even though I haven't been there nearly enough). These days I mostly think about why a model that works in one setting stops working in another.</p>
+
+<section>
+  <h2>Research</h2>
+  <p>I study why models trained in simulation do or don't hold up in the real world, and which properties of a learned representation decide what transfers. My work so far has looked at this from the representation side: hierarchical attention for perception, closed-form moment encodings of geometry, and low-bit quantization of transformers.</p>
+  <p>I work with Dr. John Krumm at the USC InfoLab, and with Prof. Ming C. Lin in the GAMMA Lab at the University of Maryland, College Park.</p>
+</section>
+
+<section>
+  <h2>Publications</h2>
+  <ol>
+    <li class="pub">
+      <span class="t">SSQA: Sibling-Selective Quadtree Attention for Hierarchical Modeling in Perception Tasks</span>
+      <span class="a"><span class="me">Yufan Chen</span>*, Arnav Bali*, Angela Liu, Laura Zheng, Ming C. Lin</span>
+      <span class="venue"><span>ICRA 2026, Vienna</span><span class="tag">Oral</span><a href="https://doi.org/10.1109/ICRA57385.2026.11697594" target="_blank" rel="noopener">DOI</a></span>
+      <figure class="qt">
+        <canvas id="qt" aria-label="Animated diagram of sibling-selective quadtree attention over a driving scene"></canvas>
+        <figcaption>Each patch attends only to its three siblings, and their summary passes up to the parent, level by level. One path is shown; in SSQA every patch does this at once. Click a car to start from it.</figcaption>
+      </figure>
+      <details class="abs"><summary>Abstract</summary><p>Perception tasks for navigation in robotics, including aerial platforms such as drones and autonomous driving systems, are inherently structured. Drone-mounted cameras typically capture sky above, terrain below, and obstacles or man-made structures in between, while driving data often contains organized road layouts, lane markings, and surrounding agents. Motivated by these axis-aligned structural priors, we note that such information is typically more structured than in generic image tasks. We hypothesize that processing information in a quadtree-esque manner can not only model features effectively in a hierarchical manner, but also offers an efficient linear-time alternative to vanilla attention mechanisms, which run in quadratic time. In this paper, we propose Sibling-Selective Quadtree Attention (SSQA), which models image tokens hierarchically as a structured, full quadtree. We show analytical complexity analysis that guarantees linear-time feature modeling, in addition to empirical experiments comparing inference speeds with other popular modeling approaches, such as Mamba 2 and Quadtree Attention. Our results, benchmarked across several tasks, show that we achieve results at least as good, if not notably better, as others at a fraction of the computational costs.</p></details>
+    </li>
+    <li class="pub">
+      <span class="t">Poly2Moment: Basis-Explicit Moment Encodings for Polymorphic Geospatial Reasoning</span>
+      <span class="a">Alvin Tan*, <span class="me">Yufan Chen</span>*, John Krumm</span>
+      <span class="venue"><span>Under review, AAAI 2027</span></span>
+      <details class="abs"><summary>Abstract</summary><p>Geospatial objects are polymorphic—points, polylines, and polygons differ in coordinate length and intrinsic dimension—yet geospatial AI (GeoAI) models need fixed-size inputs, so a unified encoder is essential. Recent work unifies these objects with a Fourier transform (Poly2Vec) or signed distance fields (Geo2Vec). We revisit the problem analytically: we represent each geometry as a measure and encode it by closed-form moments under a finite, discrete basis. Moments are compact, fixed-dimensional shape descriptors that capture global properties such as size, spread, and spectral structure, and their integer-order grid is naturally tensorized and parallelizable. Fourier is only one such basis. Monomial and Legendre moments give equally rich representations. We therefore propose Poly2Moment, a single pipeline for points, polylines, and polygons that turns any moment family, or a concatenation of several, into an analytic feature map. On the Poly2Vec and Geo2Vec benchmarks (topology, direction, distance, shape classification, edge count), the moment encoders match or exceed state-of-the-art representations, most clearly on tasks that depend on boundary and shape structure.</p></details>
+    </li>
+    <li class="pub">
+      <span class="t">Efficient Inference-Time Audio Effect Style Matching via Stateful Partial Evaluation</span>
+      <span class="a"><span class="me">Yufan Chen</span>, Ruitao Zou</span>
+      <span class="venue"><span>Under review, ICASSP 2027</span></span>
+    </li>
+    <li class="pub">
+      <span class="t">Breaking the Even Split: Code Allocation for 4-Bit Post-GELU Quantization in Transformers</span>
+      <span class="a">Hamidreza Yaghoubi Araghi, Parastoo Pilevar, <span class="me">Yufan Chen</span>, Arnav Bali, Anamika Bawa, Ming C. Lin</span>
+      <span class="venue"><span>Under review, CVPR 2027</span></span>
+      <details class="abs"><summary>Abstract</summary><p>Static 4-bit post-training quantization leaves each activation tensor only sixteen codes, making their allocation a first-order design choice. In transformer MLPs, GELU confines negative outputs to a narrow, bounded interval, so nearly all of the output range lies on the long, unbounded positive side. Two-branch quantizers fit one range per sign yet split the codes evenly (8/8), spending half of them on the narrow negative interval. Prior methods address this asymmetry but change the code allocation jointly with the grid, region boundaries, or scale search, leaving it without a principled rule or an isolated measurement. We treat code allocation as a design variable and ask whether it can be predicted from unlabeled calibration statistics alone. Minimizing the two branches' uniform-quantization error yields a closed-form rule that sets the allocation from each sign's calibrated mass and range, without labels, gradients, Hessians, or search. Across 84 post-GELU sites, the rule tracks the reconstruction-optimal allocation (Spearman 0.95, always within one code) and leave-one-setting-out aggregation recovers a model-wide 4/12 allocation (four negative, twelve nonnegative codes) in all seven settings, the split prior work fixed by design. Held fixed across 19 vision settings (five model families, three resolutions, two datasets), 4/12 improves top-1 accuracy over the even split in 17, by 1.09 points on average at identical BitOps, and outperforms promoting three sites to 8 bits at 8% higher cost. Without retuning, it lowers WikiText-2 perplexity versus single-range and even-split quantizers on all six language models tested when only post-GELU activations are reduced to 4 bits. The same allocation at two-sided attention inputs degrades performance in both domains, tying the gain to GELU's bounded negative lobe. Code allocation can thus be read off calibration statistics, and changing it costs no additional BitOps.</p></details>
+    </li>
+  </ol>
+  <p class="a" style="color:var(--muted);font-size:.85rem">* equal contribution</p>
+</section>
+
+<section>
+  <h2>Current work</h2>
+  <p>With Dr. Krumm, I'm working on 3D polyhedral encoding and decoding. Encoding a polyhedron into a fixed-length vector in closed form is well understood; recovering a valid polyhedron from that vector is not. I'm studying closed-form inversion, iterative search and learned decoders, partly as a way to control how much shape detail goes into a simulator.</p>
+</section>
+
+<section>
+  <h2>Talks</h2>
+  <ul>
+    <li class="row"><span>Oral presentation, SSQA · ICRA 2026, Vienna</span><span class="when">Jun 2026</span></li>
+    <li class="row"><span>Poster, hierarchical modeling in perception · SURF 2025, University of Maryland, College Park</span><span class="when">Jul 2025</span></li>
+    <li class="row"><span>Poster and lecture, Markov chain Monte Carlo · Markov Chains Seminar, USC</span><span class="when">Spring 2025</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Teaching and leadership</h2>
+  <ul>
+    <li class="row"><b>CAIS++, USC</b><span class="when">Sep 2025 – Present</span>
+      <span class="desc">Research project lead for the Poly2Moment team and the audio effect chains team. Taught the advanced section of the club's machine learning curriculum.</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Industry</h2>
+  <ul>
+    <li class="row"><b>Founders First Capital</b><span class="when">May 2026 – Present</span><span class="role">Quantitative Research &amp; Engineering Intern</span></li>
+    <li class="row"><b>Palantir Technologies</b><span class="when">Mar – Jun 2026</span><span class="role">Fellowship Participant</span></li>
+    <li class="row"><b>Voodoo</b><span class="when">Jun – Dec 2025</span><span class="role">Software Engineering Intern</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Outside research</h2>
+  <ul class="tracks">
+    <li><span class="tt">Bridge</span></li>
+    <li><span class="tt">Trails (Kiseki)</span><span class="nt">the JRPG series I keep coming back to</span></li>
+    <li><span class="tt">Hip hop</span><span class="nt">most of what I listen to</span></li>
+    <li><span class="tt">Jazz fusion &amp; J-pop</span><span class="nt">most of what I write (two of them below)</span></li>
+    <li><span class="tt">Philosophy &amp; critical theory</span><span class="nt">a fair amount of reading</span></li>
+  </ul>
+  <div class="deck">
+    <div class="plinth">
+      <div class="platter">
+        <div class="record" id="rec">
+          <div class="label"><span id="lbl">november</span><small id="lside">side A · 33⅓</small></div>
+        </div>
+        <div class="spindle"></div>
+      </div>
+      <div class="arm" id="arm"><div class="pivot"></div><div class="rod"></div><div class="head"></div></div>
+    </div>
+    <div class="deckinfo">
+      <div class="sides" role="group" aria-label="Choose a side">
+        <button type="button" class="side on" data-i="0">A · november</button>
+        <button type="button" class="side" data-i="1">B · <span lang="ja">終電の作法</span></button>
+      </div>
+      <div class="dtitle" id="dtitle">“november”</div>
+      <div class="dsub" id="dsub">a beat made in 10 minutes</div>
+      <div class="dctl">
+        <button type="button" id="play" aria-label="Play">Play</button>
+        <span class="dtime" id="dtime">0:00 / 1:54</span>
+      </div>
+      <div class="dbar" id="dbar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="dfill" id="dfill"></div></div>
+    </div>
+    <audio id="aud" preload="none" src="november.mp3"></audio>
+  </div>
+</section>
+
+<footer>Last updated November 2026</footer>
+</main>
+<script>
+(function(){
+  const tracks=[
+    {src:'november.mp3',title:'“november”',sub:'a beat made in 10 minutes',label:'november',side:'side A · 33⅓',dur:114},
+    {src:'shuuden.mp3',title:'終電の作法',sub:'The Etiquette of the Last Train · jazz fusion, written and arranged by me',label:'終電の作法',side:'side B · 33⅓',dur:224}
+  ];
+  const $=id=>document.getElementById(id);
+  const a=$('aud'), b=$('play'), rec=$('rec'), arm=$('arm'), bar=$('dbar'), fill=$('dfill'), tm=$('dtime');
+  if(!a) return;
+  let cur=0, armTimer=null;
+  const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  function load(i){
+    cur=i; const tr=tracks[i];
+    a.pause(); a.src=tr.src; a.preload='none';
+    $('dtitle').textContent=tr.title; $('dtitle').lang=i===1?'ja':'en';
+    $('dsub').textContent=tr.sub; $('lbl').textContent=tr.label; $('lbl').lang=i===1?'ja':'en'; $('lbl').style.fontSize=i===1?'.52rem':''; $('lside').textContent=tr.side;
+    fill.style.width='0%'; tm.textContent='0:00 / '+fmt(tr.dur);
+    document.querySelectorAll('.side').forEach(x=>x.classList.toggle('on',+x.dataset.i===i));
+    rec.classList.remove('spinning'); arm.classList.remove('on');
+  }
+  document.querySelectorAll('.side').forEach(x=>x.addEventListener('click',()=>{if(+x.dataset.i!==cur) load(+x.dataset.i)}));
+  b.addEventListener('click',()=>{
+    if(a.paused){arm.classList.add('on'); clearTimeout(armTimer); armTimer=setTimeout(()=>{a.play().catch(()=>{arm.classList.remove('on')})},700)}
+    else a.pause();
+  });
+  a.addEventListener('play',()=>{rec.classList.add('spinning');rec.style.animationPlayState='running';b.textContent='Pause'});
+  a.addEventListener('pause',()=>{rec.style.animationPlayState='paused';b.textContent='Play';arm.classList.remove('on')});
+  a.addEventListener('ended',()=>{a.currentTime=0});
+  a.addEventListener('timeupdate',()=>{const d=a.duration||tracks[cur].dur;const p=a.currentTime/d*100;fill.style.width=p+'%';bar.setAttribute('aria-valuenow',Math.round(p));tm.textContent=fmt(a.currentTime)+' / '+fmt(d)});
+  const seek=x=>{const r=bar.getBoundingClientRect();const f=Math.min(1,Math.max(0,(x-r.left)/r.width));const d=a.duration||tracks[cur].dur;a.currentTime=f*d;fill.style.width=f*100+'%'};
+  bar.addEventListener('click',e=>seek(e.clientX));
+  bar.addEventListener('keydown',e=>{const d=a.duration||tracks[cur].dur;if(e.key==='ArrowRight')a.currentTime=Math.min(d,a.currentTime+5);if(e.key==='ArrowLeft')a.currentTime=Math.max(0,a.currentTime-5)});
+})();
+</script>
+
+<script>
+(function(){
+  const c=document.getElementById('qt'); if(!c) return;
+  const ctx=c.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const D=4, N=16;
+  let S=0;
+  function size(){const dpr=window.devicePixelRatio||1;const r=c.getBoundingClientRect();S=r.width;c.width=S*dpr;c.height=S*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  size(); addEventListener('resize',size);
+  const tok=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  // scene in unit coordinates (front camera view)
+  const cars=[{x:.50,y:.80,w:.20,h:.11},{x:.30,y:.62,w:.11,h:.065},{x:.66,y:.58,w:.09,h:.055},{x:.47,y:.50,w:.06,h:.035}];
+  function scene(fg,bg){
+    ctx.save();
+    // horizon + sky gradient
+    const hz=.42*S;
+    ctx.globalAlpha=.06; ctx.fillStyle=fg; ctx.fillRect(0,0,S,hz);
+    // billboard high up (the part a driver ignores)
+    ctx.globalAlpha=.22; ctx.fillRect(.70*S,.10*S,.20*S,.10*S); ctx.fillRect(.79*S,.20*S,.015*S,.22*S);
+    // road
+    ctx.globalAlpha=.12; ctx.beginPath(); ctx.moveTo(.44*S,hz); ctx.lineTo(.56*S,hz); ctx.lineTo(1.05*S,S); ctx.lineTo(-.05*S,S); ctx.closePath(); ctx.fill();
+    // lane lines
+    ctx.globalAlpha=.45; ctx.strokeStyle=fg; ctx.lineWidth=1.5; ctx.setLineDash([.03*S,.03*S]);
+    for(const k of [-1,1]){ctx.beginPath();ctx.moveTo((.5+k*.02)*S,hz);ctx.lineTo((.5+k*.2)*S,S);ctx.stroke()}
+    ctx.setLineDash([]);
+    // cars
+    for(const v of cars) car(v,fg,bg);
+    ctx.restore();
+  }
+  function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+  function car(v,fg,bg){
+    // rear view of a car: shadow, tyres, body, cabin with rear window, tail lights, plate
+    const w=v.w*S, h=v.h*S*1.6, x=v.x*S-w/2, y=v.y*S-h/2;
+    ctx.save();
+    ctx.globalAlpha=.18; ctx.fillStyle=fg; ctx.beginPath(); ctx.ellipse(v.x*S, y+h, w*.62, h*.12, 0, 0, Math.PI*2); ctx.fill();
+    ctx.globalAlpha=.95;
+    const tw=w*.16, th=h*.22;
+    roundRect(x+w*.06, y+h-th, tw, th, tw*.3); ctx.fill();
+    roundRect(x+w-w*.06-tw, y+h-th, tw, th, tw*.3); ctx.fill();
+    ctx.globalAlpha=.85;
+    // cabin (narrower on top)
+    ctx.beginPath(); ctx.moveTo(x+w*.2, y+h*.45); ctx.lineTo(x+w*.28, y+h*.06); ctx.quadraticCurveTo(x+w*.5, y-h*.02, x+w*.72, y+h*.06); ctx.lineTo(x+w*.8, y+h*.45); ctx.closePath(); ctx.fill();
+    // body
+    roundRect(x, y+h*.4, w, h*.45, h*.12); ctx.fill();
+    // rear window
+    ctx.globalAlpha=1; ctx.fillStyle=bg;
+    ctx.beginPath(); ctx.moveTo(x+w*.27, y+h*.4); ctx.lineTo(x+w*.33, y+h*.13); ctx.quadraticCurveTo(x+w*.5, y+h*.07, x+w*.67, y+h*.13); ctx.lineTo(x+w*.73, y+h*.4); ctx.closePath(); ctx.fill();
+    // tail lights and plate
+    roundRect(x+w*.05, y+h*.5, w*.18, h*.1, h*.04); ctx.fill();
+    roundRect(x+w*.77, y+h*.5, w*.18, h*.1, h*.04); ctx.fill();
+    ctx.globalAlpha=.9; ctx.fillRect(x+w*.4, y+h*.64, w*.2, h*.1);
+    ctx.restore();
+  }
+  function grid(fg,rule){
+    ctx.save();
+    for(let lvl=D;lvl>=1;lvl--){const n=1<<lvl, s=S/n; ctx.strokeStyle=lvl===D?rule:fg; ctx.globalAlpha=lvl===D?1:.12+.1*(D-lvl); ctx.lineWidth=lvl===D?.5:1;
+      ctx.beginPath(); for(let i=1;i<n;i++){ctx.moveTo(i*s,0);ctx.lineTo(i*s,S);ctx.moveTo(0,i*s);ctx.lineTo(S,i*s)} ctx.stroke()}
+    ctx.restore();
+  }
+  // wave state
+  let start={ix:8,iy:12}, t0=performance.now(), carIdx=0;
+  const STEP=reduce?0:700, HOLD=900;
+  function pickCar(i){const v=cars[i%cars.length]; start={ix:Math.min(N-1,Math.floor(v.x*N)),iy:Math.min(N-1,Math.floor(v.y*N))}; t0=performance.now()}
+  pickCar(0);
+  c.addEventListener('click',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    let best=-1,bd=1e9; cars.forEach((v,i)=>{const d=Math.hypot(v.x-x,v.y-y); if(d<bd){bd=d;best=i}});
+    if(bd<.15){carIdx=best} else {start={ix:Math.floor(x*N),iy:Math.floor(y*N)}; t0=performance.now(); return}
+    pickCar(carIdx)});
+  function frame(now){
+    const fg=tok('--fg'), bg=tok('--bg'), rule=tok('--rule');
+    ctx.clearRect(0,0,S,S);
+    scene(fg,bg); grid(fg,rule);
+    const el=reduce?1e9:(now-t0);
+    const total=D*STEP+HOLD;
+    if(!reduce && el>total){carIdx++; pickCar(carIdx); requestAnimationFrame(frame); return}
+    let ix=start.ix, iy=start.iy;
+    for(let k=0;k<D;k++){
+      const lvl=D-k, n=1<<lvl, s=S/n;
+      const p=reduce?1:Math.min(1,Math.max(0,(el-k*STEP)/STEP));
+      if(p<=0) break;
+      const px=ix>>1, py=iy>>1;
+      const cen=[];
+      for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++){cen.push([(px*2+dx+.5)*s,(py*2+dy+.5)*s])}
+      // sibling block
+      ctx.save(); ctx.globalAlpha=.10+.08*(1-p); ctx.fillStyle=fg; ctx.fillRect(px*2*s,py*2*s,2*s,2*s);
+      ctx.globalAlpha=1; ctx.strokeStyle=fg; ctx.lineWidth=1.5; ctx.strokeRect(px*2*s+.75,py*2*s+.75,2*s-1.5,2*s-1.5);
+      // attention among siblings
+      const a=Math.min(1,p*2);
+      ctx.globalAlpha=.7*a; ctx.lineWidth=1;
+      for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){ctx.beginPath();ctx.moveTo(cen[i][0],cen[i][1]);ctx.lineTo(cen[j][0],cen[j][1]);ctx.stroke()}
+      // particles flowing to parent centre
+      const pc=[(px+.5)*2*s,(py+.5)*2*s];
+      const q=Math.max(0,p*2-1);
+      ctx.globalAlpha=1; ctx.fillStyle=fg; ctx.shadowColor=fg; ctx.shadowBlur=8;
+      for(const [x,y] of cen){const xx=x+(pc[0]-x)*q, yy=y+(pc[1]-y)*q; ctx.beginPath(); ctx.arc(xx,yy,Math.min(4,Math.max(2,s*.08)),0,Math.PI*2); ctx.fill()}
+      if(q>=1){ctx.beginPath(); ctx.arc(pc[0],pc[1],Math.min(6,Math.max(3,s*.14)),0,Math.PI*2); ctx.fill()}
+      ctx.restore();
+      ix=px; iy=py;
+    }
+    // root glow at the end
+    if(!reduce && el>D*STEP){const g=1-Math.min(1,(el-D*STEP)/HOLD); ctx.save(); ctx.globalAlpha=.6*g; ctx.strokeStyle=fg; ctx.lineWidth=3; ctx.shadowColor=fg; ctx.shadowBlur=14; ctx.strokeRect(1.5,1.5,S-3,S-3); ctx.restore()}
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  if(reduce){addEventListener('resize',()=>requestAnimationFrame(frame)); c.addEventListener('click',()=>requestAnimationFrame(frame))}
+})();
+</script>
+
+</body></html>
